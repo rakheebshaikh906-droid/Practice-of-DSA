@@ -1,0 +1,36 @@
+class Solution {
+    public List<Boolean> checkArithmeticSubarrays(int[] nums, int[] l, int[] r) {
+        List<Boolean> ans = new ArrayList<>();
+        for (int q = 0; q < l.length; q++) {
+            int n = l[q];
+            int m = r[q];
+
+            int[] result = new int[m - n + 1];
+
+            int index = 0;
+
+            for (int i = n; i <= m; i++) {
+                result[index] = nums[i];
+                index++;
+            }
+
+            Arrays.sort(result);
+
+            boolean get = true;
+
+            for (int j = 0; j < result.length - 2; j++) {
+
+                if (result[j + 1] - result[j] !=
+                    result[j + 2] - result[j + 1]) {
+
+                    get = false;
+                    break;
+                }
+            }
+
+            ans.add(get);
+        }
+
+        return ans;
+    }
+}
